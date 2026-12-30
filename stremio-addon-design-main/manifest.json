@@ -1,0 +1,17 @@
+{
+  "id": "moviebox.stremio",
+  "version": "1.1.0",
+  "name": "MovieBox",
+  "description": "Search MovieBox movie and series listings and resolve available streams.",
+  "catalogs": [
+    { "type": "movie", "id": "moviebox_movies", "name": "MovieBox Movies", "extra": [{ "name": "search", "isRequired": true }] },
+    { "type": "series", "id": "moviebox_series", "name": "MovieBox Series", "extra": [{ "name": "search", "isRequired": true }] }
+  ],
+  "resources": [
+    { "name": "catalog", "types": ["movie", "series"], "idPrefixes": ["moviebox:"] },
+    { "name": "meta", "types": ["movie", "series"], "idPrefixes": ["moviebox:"] },
+    { "name": "stream", "types": ["movie", "series"], "idPrefixes": ["moviebox:"] }
+  ],
+  "types": ["movie", "series"],
+  "idPrefixes": ["moviebox:"]
+}

@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  moviebox-addon:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - CACHE_METADATA_TTL_HOURS=24
+      - CACHE_STREAMS_TTL_HOURS=4
+      - MOVIEBOX_BASE_URL=https://moviebox.fun/api
+      - MOVIEBOX_REQUEST_TIMEOUT=15000
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/api/admin/health', (r) => {if (r.statusCode !== 200) throw new Error(r.statusCode)})"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    volumes:
+      - ./logs:/app/logs
+    networks:
+      - moviebox-network
+
+networks:
+  moviebox-network:
+    driver: bridge
